@@ -1,37 +1,46 @@
-# Docs for Sir ar Last Date
+# Sir ar Last Date: documentation
 
-Last updated: 2026-12-05. These docs describe the code in this repository as it is
-now. Start with the [project README](../README.md) for a short overview and how to
-run the app.
+Sir ar Last Date (the page is titled "Final Destination") is a submission register and gradebook
+that runs in the teacher's browser. It reads a sheet of students and GitHub repository links, judges
+each repository against one deadline, compares repositories for identical files and shared code, and
+writes Excel reports. A small Cloudflare Worker holds the GitHub token and serves the read-only
+API. The main technology is React 19 with TypeScript, built by Vite, on Cloudflare Workers.
 
-## What is in this folder
+## The five pillars
 
-| Folder or file | What it holds |
-| --- | --- |
-| [architecture/](architecture/README.md) | The architecture, in arc42 sections 1 to 12: goals, constraints, context, building blocks, runtime, deployment, concepts, decisions, quality, risks and a glossary. |
-| [adr/](adr/README.md) | Architecture Decision Records: one file per decision that shapes the system. The index lists them all. [template.md](adr/template.md) is the blank form. |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | The requirements traceability matrix. It links each requirement to its design, its code and its tests. |
-| [SHEETS.md](SHEETS.md) | The full feature reference, written before these docs: every column, status, route, limit and build command. |
-| [GRADING.md](GRADING.md) | The marking rules: the rules table, the bonus, the final mark and the Mid and Final term rules, with worked examples. |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context → containers → components → code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement → design → code → test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The two files above are the existing reference docs. The architecture and requirement
-files link to them. They are not copied here.
+## Where to start
 
-Other files at the repository root that describe the project:
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-- [SIMILARITY.md](../SIMILARITY.md): the design log of the similarity checker. It is
-  iterated on and is not a one-shot spec.
-- [TODO.md](../TODO.md): the work status, open items and edge cases found on
-  2026-10-14 and later.
+## Other documentation
 
-## Docs as code
+The project's own reference docs and the root notes. These were written before the five pillars,
+and they are not changed by the pillars.
 
-- The docs live in this repository, next to the code they describe.
-- They are Markdown files. Diagrams are Mermaid, so they render on GitHub.
-- A change to the code that changes its behaviour changes the matching doc in the
-  same pull request.
-- A new architectural decision gets a new ADR. An accepted ADR is never rewritten.
-  To change a decision, write a new ADR that supersedes it and mark the old one as
-  superseded.
-- Every new requirement gets a row in the traceability matrix.
-- Paths in backticks must be real repository paths. A check script verifies them.
+- [SHEETS.md](SHEETS.md): the full feature reference: every column, status, route, limit and the
+  build command.
+- [GRADING.md](GRADING.md): the marking rules: the rules table, the bonus, the final mark and the
+  Mid and Final term rules, with worked examples.
+- [README.md](../README.md): the project overview and how to run the app.
+- [SIMILARITY.md](../SIMILARITY.md): the design log of the similarity checker. It is iterated on and
+  is not a one-shot spec.
+- [TODO.md](../TODO.md): the work status, open items and the edge cases found on 2026-10-14 and later.
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `23ee787` | Whole repository. Migrated from the 2026-12-05 layout: arc42 and ADRs moved into the numbered folders, and the C4 model, ADR conversion to MADR, and the Docs as Code guide added. |
